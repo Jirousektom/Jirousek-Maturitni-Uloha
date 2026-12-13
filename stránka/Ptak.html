@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pták</title>
+<meta name="search" content="Webová stránka hry Pták se stránkou s informacemi, přihlašovacím formulářem a tlačítkem pro stažení hry jako ZIP. Pixelový styl s modrou oblohou, zelenými trubkami a pískovou zemí. Podobá se arkádové hře Flappy Bird.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:#4ec0ca;--sand:light-dark(#ded895,#3a3626);--paper:light-dark(#fffbe6,#24221a);--ink:light-dark(#3b2632,#f4ecd8);--line:#543847;--green:#73bf2e;--green2:#558c22;--orange:#f2702c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Press Start 2P",Impact,monospace;font-weight:400;line-height:1.3}
+h2{font-size:clamp(20px,4vw,28px);margin:0 0 18px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border:3px solid var(--line);border-radius:8px;background:var(--green);color:#fff;font:14px "Press Start 2P",monospace;text-shadow:2px 2px 0 var(--line);box-shadow:0 5px 0 var(--green2),0 5px 0 3px var(--line);cursor:pointer;text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--green2),0 1px 0 3px var(--line)}
+.btn.alt{background:var(--orange);box-shadow:0 5px 0 #b44c17,0 5px 0 3px var(--line)}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.page{display:none}.page.on{display:block}
+.card{background:var(--paper);border:4px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,32px);box-shadow:0 6px 0 rgba(84,56,71,.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--line);position:sticky;top:0;z-index:5;border-bottom:4px solid var(--green)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:10px}
+.logo{font:15px "Press Start 2P",monospace;color:#f8d33a;text-decoration:none;text-shadow:2px 2px 0 #000;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font:11px "Press Start 2P",monospace;padding:12px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a[aria-current=page]{background:#f8d33a;color:var(--line)}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#hra">Pták</a>
+    <nav aria-label="Hlavní menu">
+      <a href="#hra">Domů</a>
+      <a href="#info">Info</a>
+      <a href="#login">Login</a>
+      <a href="#stazeni">Stažení</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--sky) url(Pics/bg.png) center bottom/auto 100% repeat-x;padding:0;image-rendering:pixelated}
+.hero .wrap{min-height:calc(100vh - 160px);min-height:calc(100svh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-block:40px 120px}
+.hero h1{font-size:clamp(30px,7vw,64px);color:#fff;text-shadow:5px 5px 0 var(--line);margin:0 0 22px}
+.hero p{color:#13363a;font-weight:700;font-size:18px;max-width:38ch;margin:0;background:rgba(255,255,255,.75);padding:12px 18px;border-radius:8px}
+.strip{height:44px;background:url(Pics/ground.png) left top/auto 88px repeat-x;image-rendering:pixelated}
+</style>
+<section id="p-hra" class="page hero">
+  <div class="wrap">
+    <h1>Pták</h1>
+  </div>
+  <div class="strip"></div>
+</section>
+
+<style>
+.sec{padding:42px 0 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.grid h3{font-size:13px;margin:0 0 10px;color:var(--green2)}
+:root[data-theme=dark] .grid h3{color:var(--green)}
+.grid p{margin:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0;padding:0;list-style:none}
+kbd{font:12px "Press Start 2P",monospace;background:var(--paper);border:3px solid var(--line);border-bottom-width:6px;border-radius:6px;padding:6px 10px}
+.pipe{display:block;width:40px;height:auto;float:right;margin:0 0 6px 14px;image-rendering:pixelated}
+</style>
+<section id="p-info" class="page sec">
+  <div class="wrap">
+    <h2>Info o hře</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Cíl hry</h3>
+        <p>Ptáček letí pořád dopředu a ty ho držíš ve vzduchu. Každá trubka, kterou proletíš, ti přidá jeden bod. Nejlepší skóre se ti uloží v prohlížeči.</p>
+      </div>
+      <div class="card">
+        <h3>Ovládání</h3>
+        <p>Hra se ovládá jen myší – každým kliknutím ptáček mávne křídly a vyletí nahoru.</p>
+        <ul class="ctrl"><li><kbd>Klik</kbd></li></ul>
+      </div>
+      <div class="card">
+        <img class="pipe" src="Pics/pipe.png" alt="">
+        <h3>Překážky</h3>
+        <p>Zelené trubky přichází shora i zdola s mezerou uprostřed. Náraz do trubky nebo do země znamená konec hry.</p>
+      </div>
+      <div class="card">
+        <h3>Vývojář</h3>
+        <p>Hru naprogramoval Jméno Příjmení.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.login{max-width:440px;margin:0 auto}
+.login form{display:grid;gap:14px}
+.login label{font-weight:800;display:grid;gap:6px}
+.login input{font:16px Nunito,sans-serif;padding:12px 14px;min-height:48px;border:3px solid var(--line);border-radius:8px;background:light-dark(#fff,#15140f);color:var(--ink)}
+.msg{min-height:1.6em;font-weight:700;color:#b44c17;margin:0}
+:root[data-theme=dark] .msg{color:var(--orange)}
+</style>
+<section id="p-login" class="page sec">
+  <div class="wrap">
+    <div class="card login">
+      <h2>Přihlášení</h2>
+      <form id="loginForm" novalidate>
+        <label>Uživatelské jméno nebo e-mail
+          <input id="user" name="user" autocomplete="username" required>
+        </label>
+        <label>Heslo
+          <input id="pass" name="pass" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn" type="submit">Přihlásit se</button>
+        <p class="msg" id="loginMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.dl{min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.dl .btn{font-size:18px;min-height:64px;padding:16px 32px}
+</style>
+<section id="p-stazeni" class="page sec">
+  <div class="wrap dl">
+    <a class="btn" href="Ptak.zip" download>Stáhnout ZIP</a>
+    <p class="msg" id="zipMsg" role="status"></p>
+  </div>
+</section>
+
+<style>
+body{display:flex;flex-direction:column;min-height:100vh}
+footer{margin-top:auto;background:var(--line);color:#f4ecd8;text-align:center;padding:18px;font-size:14px}
+</style>
+<footer>Pták – školní projekt · <span id="year"></span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+// Sem přidej soubory své hry (cesta, popis) – budou zabalené do ZIPu.
+const FILES = [
+  // ['game.html', 'samotná hra'],
+  ['Pics/bg.png', 'pozadí'],
+  ['Pics/ground.png', 'zem'],
+  ['Pics/pipe.png', 'trubka'],
+];
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// --- přepínání stránek přes #hash ---
+const PAGES = ['hra', 'info', 'login', 'stazeni'];
+function route() {
+  const h = location.hash.slice(1);
+  const cur = PAGES.includes(h) ? h : 'hra';
+  for (const p of PAGES) document.getElementById('p-' + p).classList.toggle('on', p === cur);
+  document.querySelectorAll('nav a').forEach(a =>
+    a.getAttribute('href') === '#' + cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+
+// --- login (zatím nikam nevede) ---
+document.getElementById('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const u = document.getElementById('user').value.trim(), p = document.getElementById('pass').value;
+  const msg = document.getElementById('loginMsg');
+  msg.textContent = (!u || !p) ? 'Vyplň jméno i heslo.' : 'Přihlášení zatím není propojené se serverem.';
+});
+
+// --- ZIP ---
+let downloads = null;
+if (window.claude && claude.use) claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
+
+const btn = document.getElementById('zipBtn'), zmsg = document.getElementById('zipMsg');
+btn.addEventListener('click', async () => {
+  zmsg.textContent = '';
+  if (!window.JSZip) { zmsg.textContent = 'Knihovna JSZip se nenačetla – zkus to znovu později.'; return; }
+  btn.disabled = true; btn.textContent = 'Balím…';
+  try {
+    const zip = new JSZip(), dir = zip.folder('ptak');
+    for (let i = 0; i < FILES.length; i++) {
+      const r = await fetch(FILES[i][0]);
+      if (!r.ok) throw new Error(FILES[i][0]);
+      dir.file(FILES[i][0], await r.blob());
+    }
+    const blob = await zip.generateAsync({ type: 'blob' });
+    if (downloads) {
+      await downloads.save({ filename: 'ptak.zip', data: blob });
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'ptak.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    zmsg.textContent = 'Hotovo! ZIP je připravený (' + Math.round(blob.size / 1024) + ' kB).';
+  } catch (err) {
+    zmsg.textContent = err && err.code === 'declined' ? 'Stažení bylo zrušeno.'
+      : 'ZIP se nepodařilo vytvořit (stránka asi běží z disku bez serveru).';
+  } finally { btn.disabled = false; btn.textContent = 'Stáhnout ZIP'; }
+});
+}
+</script>
+</body>
+</html>

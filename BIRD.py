@@ -25,10 +25,10 @@ Speed = 4          # Pipe and background scroll speed
 MetalTime = 1500   # Milliseconds between pipe spawns
 
 # Assets (Scaled to match full screen dimensions to remove black bars)
-Backpick = pygame.image.load('Pics/bg.png').convert()
+Backpick = pygame.image.load('Jirousek-Maturitni-Uloha/Pics/bg.png').convert()
 Backpick = pygame.transform.scale(Backpick, (ScreenWidth, ScreenHeight))
 
-Ground = pygame.image.load('Pics/ground.png')
+Ground = pygame.image.load('Jirousek-Maturitni-Uloha/Pics/ground.png')
 
 class Bird(pygame.sprite.Sprite):
     def __init__(self, x, y):
@@ -37,7 +37,7 @@ class Bird(pygame.sprite.Sprite):
         self.index = 0
         self.counter = 0
         for num in range(1, 4):
-            img = pygame.image.load(f'Pics/bird{num}.png')
+            img = pygame.image.load(f'Jirousek-Maturitni-Uloha/Pics/bird{num}.png')
             self.images.append(img)
         self.image = self.images[self.index]
         self.rect = self.image.get_rect()
@@ -79,7 +79,7 @@ class Bird(pygame.sprite.Sprite):
 class Metal(pygame.sprite.Sprite):
     def __init__(self, x, y, position):
         pygame.sprite.Sprite.__init__(self)
-        self.image = pygame.image.load('Pics/pipe.png')
+        self.image = pygame.image.load('Jirousek-Maturitni-Uloha/Pics/pipe.png')
         self.rect = self.image.get_rect()   
         if position == 1:
             self.image = pygame.transform.flip(self.image, False, True)
